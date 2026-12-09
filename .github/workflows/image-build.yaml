@@ -19,7 +19,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - uses: canonical/craft-actions/rockcraft/pack@ac344eb6a55a138fb39afddaf971f1c4bf315ca0 # main
+      - uses: canonical/craft-actions/rockcraft/pack@e3ed502ecd3b72822235b6b5bd626ec40a42c16e # main
         id: rockcraft
         with:
           channel: stable
