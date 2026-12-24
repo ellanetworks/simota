@@ -152,6 +152,13 @@ telemetry:
 
 The UI and the API (`/api/v1`, described at `/api/v1/openapi.yaml`) have no authentication yet: restrict who can reach them.
 
+### Observability
+
+- **Metrics**: in the Prometheus format, at `/api/v1/metrics`.
+- **Logs**: JSON, one object per line, on standard output. Set the level with `logging.level`.
+- **Traces**: OpenTelemetry, exported over OTLP/gRPC without TLS, with W3C Trace Context propagation. Set `telemetry.enabled` and `telemetry.otlp_endpoint`.
+- **Profiles**: in the pprof format, at `/api/v1/pprof/`. For example, `go tool pprof http://127.0.0.1:5020/api/v1/pprof/heap`.
+
 ### Jobs
 
 | Status | Meaning |
