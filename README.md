@@ -30,7 +30,6 @@ You need:
 
 - A SIM card with OTA keys, such as a sysmoISIM-SJA5, in a phone attached to your network, and the vendor's key file for it.
 - An SMSC that serves your network, such as [Ella SMSC](https://github.com/ellanetworks/smsc), with an ESME account on its SMPP listener.
-- The MCC and MNC of the partner network.
 
 1. [Install](#install) Ella SIM OTA and open `http://127.0.0.1:5020`.
 2. Connect it to the SMSC. On the **SMSC** page, click **Edit**. Set the host and port of the SMPP listener, TLS or not, the system ID and password of the ESME account, and the originator: the number the OTA messages come from. Click **Update**. The bind state becomes **Bound**.
@@ -124,6 +123,25 @@ You need a cluster with a default StorageClass.
 
 The Service is a NodePort: anyone who can reach the cluster's nodes can also reach the UI and the API.
 
+### Back up and restore
+
+1. Stop Ella SIM OTA.
+2. Back up the database:
+
+   ```shell
+   cp simota.db simota-backup.db
+   ```
+
+   Or restore it:
+
+   ```shell
+   cp simota-backup.db simota.db
+   ```
+
+3. Start Ella SIM OTA.
+
+Store backups encrypted: they hold the cards' OTA keys. Restore the latest one: cards refuse commands with a counter they have already seen.
+
 ### Write a card's IMSI
 
 1. Provision the new IMSI in the core first, with the card's keys and MSISDN, so that the card can attach and SMS can reach it. Keep the new IMSI's MNC as long as the old one's.
@@ -151,6 +169,16 @@ telemetry:
 ```
 
 The UI and the API (`/api/v1`, described at `/api/v1/openapi.yaml`) have no authentication yet: restrict who can reach them.
+
+### System requirements
+
+| | Requirement |
+|---|---|
+| **Operating system** | Linux |
+| **Architecture** | amd64, arm64 |
+| **CPU** | 1 core |
+| **Memory** | 256 MB |
+| **Disk** | 1 GB |
 
 ### Observability
 
