@@ -4,7 +4,7 @@ go 1.27.3
 
 require (
 	github.com/ellanetworks/smsc/smpp v0.0.0-20261028210833-736ded14033a
-	github.com/mattn/go-sqlite3 v1.14.54
+	github.com/mattn/go-sqlite3 v1.14.55
 	github.com/prometheus/client_golang v1.25.0
 	github.com/prometheus/client_model v0.6.3
 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.73.0
